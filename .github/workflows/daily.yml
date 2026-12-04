@@ -1,8 +1,8 @@
 name: daily
 on:
   schedule:
-    # 4 runs between 09:00-12:00 UTC; each sleeps a random delay for random-minute commits
-    - cron: '0 9-12 * * *'
+    # Every 15 minutes, all day UTC; random delay jitters the commit minute
+    - cron: '*/15 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,8 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Random delay (0-45 min)
-        run: sleep $((RANDOM % 2700))
+      - name: Random delay (0-14 min)
+        run: sleep $((RANDOM % 840))
       - run: |
           date -u > last-run.txt
           git config user.name "comradeonboard"
