@@ -1,0 +1,19 @@
+name: auto-rotate
+on:
+  schedule:
+    - cron: '*/5 * * * *' # every 5 minutes, 24/7 UTC
+  workflow_dispatch:
+concurrency:
+  group: auto-rotate
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  rotate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Commit to next repo in loop
+        run: bash .github/scripts/auto-rotate.sh
+        env:
+          AUTO_TOKEN: ${{ secrets.AUTO_TOKEN }}
